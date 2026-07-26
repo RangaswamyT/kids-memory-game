@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import BackHome from '../components/BackHome'
+import GameBuddy from '../components/GameBuddy'
 import Scoreboard from '../components/Scoreboard'
 
 const COLORS = [
@@ -82,6 +83,7 @@ export default function SimonSays() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-100 to-indigo-100 flex flex-col items-center py-8 px-4">
       <BackHome />
+      <GameBuddy tip="Watch the pattern, then repeat it back! 🎨" />
       <h1 className="text-3xl font-extrabold text-indigo-800 mb-1">🎨 Simon Says</h1>
       <p className="text-gray-600 mb-4">
         Round: {Math.max(sequence.length - (gameOver ? 1 : 0), 0)}

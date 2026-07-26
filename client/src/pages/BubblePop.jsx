@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import BackHome from '../components/BackHome'
+import GameBuddy from '../components/GameBuddy'
 import Scoreboard from '../components/Scoreboard'
 
 const GAME_LENGTH = 30 // seconds
@@ -63,6 +64,7 @@ export default function BubblePop() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-cyan-100 to-blue-100 flex flex-col items-center py-8 px-4">
       <BackHome />
+      <GameBuddy tip="Pop the bubbles before they float away! 🫧" />
       <h1 className="text-3xl font-extrabold text-cyan-800 mb-1">🫧 Bubble Pop</h1>
       <p className="text-gray-600 mb-4">Score: {score} · Time left: {timeLeft}s</p>
 

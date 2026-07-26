@@ -9,6 +9,9 @@ import BalloonPop from './pages/BalloonPop'
 import AnimalSounds from './pages/AnimalSounds'
 import ShapeSorter from './pages/ShapeSorter'
 import CountingStars from './pages/CountingStars'
+import LetterHunt from './pages/LetterHunt'
+import OddOneOut from './pages/OddOneOut'
+import TrafficLight from './pages/TrafficLight'
 
 // The whole app is just a list of "when the URL is X, show component Y".
 // Home shows the game picker; every other path is one game's page.
@@ -25,6 +28,9 @@ function App() {
       <Route path="/animal-sounds" element={<AnimalSounds />} />
       <Route path="/shape-sorter" element={<ShapeSorter />} />
       <Route path="/counting-stars" element={<CountingStars />} />
+      <Route path="/letter-hunt" element={<LetterHunt />} />
+      <Route path="/odd-one-out" element={<OddOneOut />} />
+      <Route path="/traffic-light" element={<TrafficLight />} />
     </Routes>
   )
 }

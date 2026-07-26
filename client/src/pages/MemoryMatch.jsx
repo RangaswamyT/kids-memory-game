@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import BackHome from '../components/BackHome'
+import GameBuddy from '../components/GameBuddy'
 import Scoreboard from '../components/Scoreboard'
 
 // The 6 pictures we use. Each one appears twice, making 12 cards total.
@@ -96,6 +97,7 @@ export default function MemoryMatch() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-100 to-purple-100 flex flex-col items-center py-8 px-4">
       <BackHome />
+      <GameBuddy tip="Flip two cards - find the matching pair! 🧠" />
       <h1 className="text-3xl font-extrabold text-purple-800 mb-1">🧠 Memory Card Match</h1>
       <p className="text-gray-600 mb-4">Moves: {moves} · Time: {seconds}s</p>
 

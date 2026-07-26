@@ -12,6 +12,9 @@ const GAMES = [
   { path: '/animal-sounds', emoji: '🐄', name: 'Animal Sounds', color: 'from-lime-300 to-lime-200' },
   { path: '/shape-sorter', emoji: '🔺', name: 'Shape Sorter', color: 'from-orange-300 to-orange-200' },
   { path: '/counting-stars', emoji: '⭐', name: 'Counting Stars', color: 'from-violet-300 to-violet-200' },
+  { path: '/letter-hunt', emoji: '🔤', name: 'Letter Hunt', color: 'from-teal-300 to-teal-200' },
+  { path: '/odd-one-out', emoji: '🧩', name: 'Odd One Out', color: 'from-rose-300 to-rose-200' },
+  { path: '/traffic-light', emoji: '🚦', name: 'Traffic Light', color: 'from-gray-300 to-gray-200' },
 ]
 
 export default function Home() {

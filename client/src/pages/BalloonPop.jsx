@@ -1,9 +1,16 @@
 import { useState } from 'react'
 import BackHome from '../components/BackHome'
+import GameBuddy from '../components/GameBuddy'
+import LevelSelect from '../components/LevelSelect'
 import Scoreboard from '../components/Scoreboard'
 
-const TOTAL_ROUNDS = 8
+const ROUNDS_PER_LEVEL = 6
 const BALLOON_COLORS = ['bg-red-400', 'bg-blue-400', 'bg-yellow-400', 'bg-green-400', 'bg-purple-400', 'bg-pink-400']
+const LEVEL_CONFIG = {
+  1: { max: 5, options: 4 },
+  2: { max: 10, options: 6 },
+  3: { max: 20, options: 8 },
+}
 
 function shuffle(arr) {
   const copy = [...arr]
@@ -14,12 +21,13 @@ function shuffle(arr) {
   return copy
 }
 
-// Pick a target number 1-10, plus 5 other unique numbers to float alongside it.
-function generateRound() {
-  const target = Math.floor(Math.random() * 10) + 1
+// Pick a target number and enough other unique numbers to float alongside it.
+function generateRound(level) {
+  const { max, options } = LEVEL_CONFIG[level]
+  const target = Math.floor(Math.random() * max) + 1
   const pool = new Set([target])
-  while (pool.size < 6) {
-    pool.add(Math.floor(Math.random() * 10) + 1)
+  while (pool.size < options) {
+    pool.add(Math.floor(Math.random() * max) + 1)
   }
   const balloons = shuffle([...pool]).map((num) => ({
     num,
@@ -29,28 +37,40 @@ function generateRound() {
 }
 
 export default function BalloonPop() {
+  const [level, setLevel] = useState(null)
   const [round, setRound] = useState(0)
-  const [{ target, balloons }, setRoundData] = useState(generateRound)
+  const [roundData, setRoundData] = useState(null)
   const [score, setScore] = useState(0)
   const [missedThisRound, setMissedThisRound] = useState(false)
   const [shakeNum, setShakeNum] = useState(null)
   const [poppedNum, setPoppedNum] = useState(null)
   const [finished, setFinished] = useState(false)
 
+  function handleSelectLevel(chosenLevel) {
+    setLevel(chosenLevel)
+    setRound(0)
+    setRoundData(generateRound(chosenLevel))
+    setScore(0)
+    setMissedThisRound(false)
+    setShakeNum(null)
+    setPoppedNum(null)
+    setFinished(false)
+  }
+
   function handleBalloonClick(num) {
     if (poppedNum != null || finished) return
 
-    if (num === target) {
+    if (num === roundData.target) {
       setPoppedNum(num)
       if (!missedThisRound) setScore((s) => s + 1)
 
       setTimeout(() => {
         const nextRound = round + 1
-        if (nextRound >= TOTAL_ROUNDS) {
+        if (nextRound >= ROUNDS_PER_LEVEL) {
           setFinished(true)
         } else {
           setRound(nextRound)
-          setRoundData(generateRound())
+          setRoundData(generateRound(level))
           setMissedThisRound(false)
           setPoppedNum(null)
         }
@@ -63,32 +83,30 @@ export default function BalloonPop() {
     }
   }
 
-  function handleRestart() {
-    setRound(0)
-    setRoundData(generateRound())
-    setScore(0)
-    setMissedThisRound(false)
-    setShakeNum(null)
-    setPoppedNum(null)
+  function handleChangeLevel() {
+    setLevel(null)
     setFinished(false)
   }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-sky-200 to-blue-100 flex flex-col items-center py-8 px-4">
       <BackHome />
+      <GameBuddy tip="Pop the balloon with the number I call out! 🎈" />
       <h1 className="font-display text-4xl font-extrabold text-blue-800 mb-1">🎈 Balloon Pop</h1>
-      <p className="font-display text-lg text-gray-700 mb-4">
-        Round {Math.min(round + 1, TOTAL_ROUNDS)} of {TOTAL_ROUNDS} · Popped: {score}
-      </p>
 
-      {!finished && (
+      {level == null && <LevelSelect onSelect={handleSelectLevel} accent="text-blue-800" />}
+
+      {level != null && !finished && roundData && (
         <>
+          <p className="font-display text-lg text-gray-700 mb-4">
+            Level {level} · Round {Math.min(round + 1, ROUNDS_PER_LEVEL)} of {ROUNDS_PER_LEVEL} · Popped: {score}
+          </p>
           <p key={round} className="font-display animate-pop text-2xl font-bold text-blue-900 mb-4">
-            🎯 Find balloon number {target}!
+            🎯 Find balloon number {roundData.target}!
           </p>
 
           <div className="grid grid-cols-3 gap-5 mb-6">
-            {balloons.map((b) => (
+            {roundData.balloons.map((b) => (
               <button
                 key={b.num}
                 onClick={() => handleBalloonClick(b.num)}
@@ -106,15 +124,23 @@ export default function BalloonPop() {
       {finished && (
         <div className="text-center mb-4">
           <p className="font-display text-2xl font-bold text-green-600 mb-3">
-            🎉 You popped {score} / {TOTAL_ROUNDS} first try!
+            🎉 You popped {score} / {ROUNDS_PER_LEVEL} first try!
           </p>
-          <button
-            onClick={handleRestart}
-            className="font-display bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-lg px-6 py-3 rounded-full mb-6 transition-transform"
-          >
-            🔄 Play Again
-          </button>
-          <Scoreboard game="balloon-pop" score={score} scoreLabel="Popped" />
+          <div className="flex gap-3 justify-center mb-6">
+            <button
+              onClick={() => handleSelectLevel(level)}
+              className="font-display bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-lg px-6 py-3 rounded-full transition-transform"
+            >
+              🔄 Play Again
+            </button>
+            <button
+              onClick={handleChangeLevel}
+              className="font-display bg-white hover:bg-blue-50 active:scale-95 text-blue-700 font-bold text-lg px-6 py-3 rounded-full border-4 border-blue-200 transition-transform"
+            >
+              🎚️ Change Level
+            </button>
+          </div>
+          <Scoreboard game={`balloon-pop-l${level}`} score={score} scoreLabel="Popped" />
         </div>
       )}
     </div>

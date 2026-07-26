@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import BackHome from '../components/BackHome'
+import GameBuddy from '../components/GameBuddy'
 import Scoreboard from '../components/Scoreboard'
 
 const HOLE_COUNT = 9
@@ -53,6 +54,7 @@ export default function WhackAMole() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-yellow-100 to-orange-100 flex flex-col items-center py-8 px-4">
       <BackHome />
+      <GameBuddy tip="Tap the mole as soon as it pops up! 🔨" />
       <h1 className="text-3xl font-extrabold text-orange-800 mb-1">🔨 Whack-a-Mole</h1>
       <p className="text-gray-600 mb-4">Score: {score} · Time left: {timeLeft}s</p>
 
