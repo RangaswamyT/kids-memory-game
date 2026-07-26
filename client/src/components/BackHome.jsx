@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 
-// Small "⬅ Back to menu" link shown at the top of every game page.
+// Big, friendly "back to menu" button shown at the top of every game page.
 export default function BackHome() {
   return (
     <Link
       to="/"
-      className="inline-block mb-4 text-purple-700 font-semibold hover:underline"
+      className="inline-flex items-center gap-1 mb-4 bg-white/90 hover:bg-white text-purple-700 font-display font-bold text-lg px-5 py-2 rounded-full shadow-md hover:scale-105 active:scale-95 transition-transform"
     >
       ⬅ Back to menu
     </Link>

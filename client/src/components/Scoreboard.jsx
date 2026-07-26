@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { getScores, submitScore } from '../api'
 
+const MEDALS = ['🥇', '🥈', '🥉']
+
 // Reusable leaderboard box used by every game.
 // It shows the top scores for that game, and lets the player type
 // their name and save their latest score.
@@ -28,42 +30,42 @@ export default function Scoreboard({ game, score, scoreLabel = 'Score' }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-md p-4 w-full max-w-sm mx-auto">
-      <h3 className="text-lg font-bold text-purple-700 mb-2">🏆 Top Scores</h3>
+    <div className="font-display bg-white rounded-3xl border-4 border-purple-100 shadow-lg p-5 w-full max-w-sm mx-auto">
+      <h3 className="text-xl font-extrabold text-purple-700 mb-3">🏆 Top Scores</h3>
 
       {score != null && !saved && (
-        <form onSubmit={handleSave} className="flex gap-2 mb-3">
+        <form onSubmit={handleSave} className="flex gap-2 mb-4">
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
             maxLength={20}
-            className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+            className="flex-1 border-2 border-purple-200 rounded-full px-4 py-2 text-base focus:outline-none focus:ring-4 focus:ring-purple-300"
           />
           <button
             type="submit"
-            className="bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold px-3 py-2 rounded-lg"
+            className="bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold px-4 py-2 rounded-full transition-transform whitespace-nowrap"
           >
-            Save {scoreLabel}: {score}
+            Save: {score}
           </button>
         </form>
       )}
 
       {saved && (
-        <p className="text-green-600 text-sm mb-3">Saved! 🎉</p>
+        <p className="text-green-600 font-bold text-lg mb-4 animate-bounce-in">Saved! 🎉</p>
       )}
 
-      <ol className="space-y-1">
+      <ol className="space-y-2">
         {scores.length === 0 && (
-          <li className="text-gray-400 text-sm">No scores yet — be the first!</li>
+          <li className="text-gray-400 text-base">No scores yet — be the first! 🌟</li>
         )}
         {scores.map((s, i) => (
           <li
             key={i}
-            className="flex justify-between text-sm bg-purple-50 rounded-lg px-3 py-1"
+            className="flex justify-between items-center text-base bg-purple-50 rounded-2xl px-4 py-2"
           >
-            <span>{i + 1}. {s.name}</span>
-            <span className="font-semibold">{s.score}</span>
+            <span className="font-semibold">{MEDALS[i] || `${i + 1}.`} {s.name}</span>
+            <span className="font-extrabold text-purple-700">{s.score}</span>
           </li>
         ))}
       </ol>
