@@ -1,0 +1,4 @@
+node_modules/
+client/dist/
+server/data/scores.json
+.DS_Store

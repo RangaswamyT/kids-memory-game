@@ -1,0 +1,11 @@
+{
+  "name": "kids-game-hub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A hub of simple kids games built with React, Tailwind CSS, and a Node/Express backend for high scores.",
+  "scripts": {
+    "setup": "npm install --prefix client && npm install --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm run build --prefix client && npm start --prefix server"
+  }
+}
